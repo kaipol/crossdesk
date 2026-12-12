@@ -57,7 +57,7 @@ bool VerifyFirstWindowIcons() {
     window->set_local_password("123456");
     window->window().set_size(slint::LogicalSize({640, 472}));
   };
-  const auto capture_icon = [](const slint::Window &window, const char *path) {
+  const auto capture_icon = [](slint::Window &window, const char *path) {
     window.dispatch_pointer_move_event(slint::LogicalPosition({0, 100}));
     slint::Timer settle;
     settle.start(slint::TimerMode::SingleShot, std::chrono::milliseconds(250),
