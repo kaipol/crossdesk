@@ -187,8 +187,8 @@ jobs:
           XMAKE_GLOBALDIR: /data
           SLINT_BACKEND: winit-software
           SLINT_SCALE_FACTOR: "1"
-          CROSSDESK_FIRST_WINDOW_UI_SNAPSHOT: first-window-icons.ppm
-          CROSSDESK_REFERENCE_WINDOW_UI_SNAPSHOT: reference-window-icons.ppm
+          CROSSDESK_FIRST_WINDOW_UI_SNAPSHOT: ${{ github.workspace }}/first-window-icons.ppm
+          CROSSDESK_REFERENCE_WINDOW_UI_SNAPSHOT: ${{ github.workspace }}/reference-window-icons.ppm
         run: |
           xmake b -vy --root slint_ui_smoke_test
           xvfb-run -a xmake r --root slint_ui_smoke_test --first-window-icons
@@ -201,7 +201,7 @@ jobs:
           path: |
             first-window-icons.ppm
             reference-window-icons.ppm
-          if-no-files-found: ignore
+          if-no-files-found: error
 
       - name: Package
         run: |
@@ -537,8 +537,8 @@ jobs:
         env:
           SLINT_BACKEND: winit-software
           SLINT_SCALE_FACTOR: "1"
-          CROSSDESK_FIRST_WINDOW_UI_SNAPSHOT: first-window-icons.ppm
-          CROSSDESK_REFERENCE_WINDOW_UI_SNAPSHOT: reference-window-icons.ppm
+          CROSSDESK_FIRST_WINDOW_UI_SNAPSHOT: ${{ github.workspace }}/first-window-icons.ppm
+          CROSSDESK_REFERENCE_WINDOW_UI_SNAPSHOT: ${{ github.workspace }}/reference-window-icons.ppm
         run: |
           xmake b -vy slint_ui_smoke_test
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -553,7 +553,7 @@ jobs:
           path: |
             first-window-icons.ppm
             reference-window-icons.ppm
-          if-no-files-found: ignore
+          if-no-files-found: error
 
       - name: Upload unsigned Windows installer for test signing
         if: github.event_name == 'workflow_dispatch' && inputs.sign_windows_test
