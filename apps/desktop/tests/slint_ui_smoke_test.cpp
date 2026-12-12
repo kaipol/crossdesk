@@ -22,18 +22,12 @@
 
 namespace {
 
-// Set the CROSSDESK_*_UI_SNAPSHOT variables while using Slint's software
-// renderer to export deterministic active and inactive visual-check images.
-bool WriteWindowSnapshot(const slint::Window &window, const char *path) {
-  const auto snapshot = window.take_snapshot();
-  if (!snapshot) {
-    return false;
-  }
-
+template <typename Snapshot>
+bool WriteSnapshot(const Snapshot &snapshot, const char *path) {
   std::ofstream output(path, std::ios::binary);
   output << "P6\n"
-         << snapshot->width() << ' ' << snapshot->height() << "\n255\n";
-  for (const auto &pixel : *snapshot) {
+         << snapshot.width() << ' ' << snapshot.height() << "\n255\n";
+  for (const auto &pixel : snapshot) {
     output.put(static_cast<char>(pixel.r));
     output.put(static_cast<char>(pixel.g));
     output.put(static_cast<char>(pixel.b));
@@ -41,11 +35,100 @@ bool WriteWindowSnapshot(const slint::Window &window, const char *path) {
   return output.good();
 }
 
+// Set the CROSSDESK_*_UI_SNAPSHOT variables while using Slint's software
+// renderer to export deterministic active and inactive visual-check images.
+bool WriteWindowSnapshot(const slint::Window &window, const char *path) {
+  const auto snapshot = window.take_snapshot();
+  return snapshot && WriteSnapshot(*snapshot, path);
+}
+
 bool RegisterFontAwesome(slint::Window &window) {
   return !window.window_handle()
               .register_font_from_data(fa_solid_900_ttf,
                                        fa_solid_900_ttf_len)
               .has_value();
+}
+
+bool VerifyFirstWindowIcons() {
+  const auto configure = [](const auto &window) {
+    window->set_custom_titlebar(false);
+    window->set_gallery_mode(false);
+    window->set_local_id("123 456 789");
+    window->set_local_password("123456");
+    window->window().set_size(slint::LogicalSize({640, 472}));
+  };
+  const auto capture_icon = [](const slint::Window &window, const char *path) {
+    window.dispatch_pointer_move_event(slint::LogicalPosition({0, 100}));
+    slint::Timer settle;
+    settle.start(slint::TimerMode::SingleShot, std::chrono::milliseconds(250),
+                 [] { slint::quit_event_loop(); });
+    slint::run_event_loop();
+    settle.stop();
+    std::vector<slint::Rgb8Pixel> pixels;
+    const auto snapshot = window.take_snapshot();
+    if (!snapshot || snapshot->width() < 64 || snapshot->height() < 34) {
+      std::cerr << "Could not capture the first-window menu icon\n";
+      return pixels;
+    }
+    if (path && !WriteSnapshot(*snapshot, path)) return pixels;
+    // The quiet menu button is anchored to the client area's right edge.
+    // Use the actual width to exclude differences in native window frames.
+    const int left = static_cast<int>(snapshot->width()) - 50;
+    for (int y = 10; y < 30; ++y) {
+      for (int x = left; x < left + 24; ++x) {
+        const auto &pixel = snapshot->begin()[y * snapshot->width() + x];
+        pixels.push_back(slint::Rgb8Pixel{pixel.r, pixel.g, pixel.b});
+      }
+    }
+    return pixels;
+  };
+
+  // This must be the first component created in a fresh process. In particular,
+  // no C++ font registration may precede its first render.
+  auto first = crossdesk::ui::MainWindow::create();
+  configure(first);
+  first->show();
+  const auto cold = capture_icon(first->window(),
+      std::getenv("CROSSDESK_FIRST_WINDOW_UI_SNAPSHOT"));
+  first->hide();
+  if (cold.empty() || !RegisterFontAwesome(first->window())) return false;
+
+  auto reference = crossdesk::ui::MainWindow::create();
+  configure(reference);
+  if (!RegisterFontAwesome(reference->window())) return false;
+  reference->show();
+  const auto warm = capture_icon(reference->window(),
+      std::getenv("CROSSDESK_REFERENCE_WINDOW_UI_SNAPSHOT"));
+  reference->hide();
+  if (warm.size() != cold.size()) return false;
+
+  int bands = 0;
+  bool previous_bar = false;
+  for (int y = 0; y < 20; ++y) {
+    int run = 0, longest = 0;
+    for (int x = 0; x < 24; ++x) {
+      const auto &pixel = warm[y * 24 + x];
+      run = pixel.r < 150 && pixel.g < 150 && pixel.b < 150 ? run + 1 : 0;
+      longest = std::max(longest, run);
+    }
+    const bool bar = longest >= 8;
+    if (bar && !previous_bar) ++bands;
+    previous_bar = bar;
+  }
+  if (bands != 3) {
+    std::cerr << "Reference menu icon must contain three bars, not a missing glyph\n";
+    return false;
+  }
+  const bool matches = std::equal(cold.begin(), cold.end(), warm.begin(),
+      [](const auto &a, const auto &b) {
+        return a.r == b.r && a.g == b.g && a.b == b.b;
+      });
+  if (!matches) {
+    std::cerr << "First-window icon differs from the registered-font reference\n";
+    return false;
+  }
+  std::cout << "First-window Font Awesome rendering passed.\n";
+  return true;
 }
 
 struct CaptureOptions {
@@ -861,7 +944,10 @@ bool VerifyRemoteIdEditing() {
 
 } // namespace
 
-int main() {
+int main(int argc, char **argv) {
+  if (argc == 2 && std::string_view(argv[1]) == "--first-window-icons") {
+    return VerifyFirstWindowIcons() ? 0 : 13;
+  }
   if (!VerifyRemoteIdEditing()) {
     std::cerr << "Remote ID editor must preserve Ctrl+A selection after formatting\n";
     return 12;

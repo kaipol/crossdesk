@@ -179,7 +179,29 @@ jobs:
       - name: Install Linux headless runtime dependencies
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends xvfb xfce4 dbus
+          apt-get install -y --no-install-recommends xvfb xauth xfce4 dbus libxkbcommon-x11-0
+
+      - name: Verify first-window icons
+        if: matrix.arch == 'amd64'
+        env:
+          XMAKE_GLOBALDIR: /data
+          SLINT_BACKEND: winit-software
+          SLINT_SCALE_FACTOR: "1"
+          CROSSDESK_FIRST_WINDOW_UI_SNAPSHOT: first-window-icons.ppm
+          CROSSDESK_REFERENCE_WINDOW_UI_SNAPSHOT: reference-window-icons.ppm
+        run: |
+          xmake b -vy --root slint_ui_smoke_test
+          xvfb-run -a xmake r --root slint_ui_smoke_test --first-window-icons
+
+      - name: Upload first-window icon snapshots
+        if: always() && matrix.arch == 'amd64'
+        uses: actions/upload-artifact@v6
+        with:
+          name: first-window-icons-linux-amd64
+          path: |
+            first-window-icons.ppm
+            reference-window-icons.ppm
+          if-no-files-found: ignore
 
       - name: Package
         run: |
@@ -508,6 +530,30 @@ jobs:
           xmake b -vy crossdesk
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           ./apps/desktop/scripts/windows/pkg.ps1 -Version $env:VERSION_NUM -Arch $env:WINDOWS_ARCH
+
+      - name: Verify first-window icons
+        if: matrix.arch == 'x64'
+        shell: pwsh
+        env:
+          SLINT_BACKEND: winit-software
+          SLINT_SCALE_FACTOR: "1"
+          CROSSDESK_FIRST_WINDOW_UI_SNAPSHOT: first-window-icons.ppm
+          CROSSDESK_REFERENCE_WINDOW_UI_SNAPSHOT: reference-window-icons.ppm
+        run: |
+          xmake b -vy slint_ui_smoke_test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          xmake r slint_ui_smoke_test --first-window-icons
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Upload first-window icon snapshots
+        if: always() && matrix.arch == 'x64'
+        uses: actions/upload-artifact@v6
+        with:
+          name: first-window-icons-windows-x64
+          path: |
+            first-window-icons.ppm
+            reference-window-icons.ppm
+          if-no-files-found: ignore
 
       - name: Upload unsigned Windows installer for test signing
         if: github.event_name == 'workflow_dispatch' && inputs.sign_windows_test
