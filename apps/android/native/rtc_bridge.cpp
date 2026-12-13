@@ -23,6 +23,7 @@
 #include "controller_protocol.h"
 #include "microphone_input.h"
 #include <mobile_game_input.h>
+#include <mobile_game_layout.h>
 #include <mobile_id_proxy.h>
 #include <mobile_cursor_presentation.h>
 #include "mobile_direct_connection.h"
@@ -125,9 +126,22 @@ struct Session {
     surface_picture.reset();
   }
   mobile_controller::GameInput game;
+  // A touch control and the captured mouse can hold the same button. Only
+  // the first press and the last release should reach the host.
+  static int MouseButtonIndex(int flag) {
+    return flag >= MouseFlag::left_down && flag <= MouseFlag::middle_up ? (flag - 1) / 2 : -1;
+  }
+  bool GameHoldsMouseButton(int flag) const {
+    const int button = MouseButtonIndex(flag);
+    return button >= 0 && game.Holds(-1 - button);
+  }
   void GameEvent(int control, float x, float y, int binding) {
     game.Update(static_cast<mobile_controller::GameControl>(control), x, y, binding, game_pointer,
                 [this](const RemoteAction& action) {
+      if (action.type == mouse) {
+        const int button = MouseButtonIndex(action.m.flag);
+        if (button >= 0 && buttons[button] == ButtonState::relative_down) return;
+      }
       Send(action.type == mouse ? kMouseStream : kKeyboardStream, action.to_json());
     });
   }
@@ -135,8 +149,8 @@ struct Session {
   enum class ButtonState { up, absolute_down, relative_down };
   std::array<ButtonState, 3> buttons{};
   void TrackMouseButton(int flag, ButtonState down_state) {
-    if (flag >= MouseFlag::left_down && flag <= MouseFlag::middle_up)
-      buttons[(flag - 1) / 2] = (flag & 1) ? down_state : ButtonState::up;
+    const int button = MouseButtonIndex(flag);
+    if (button >= 0) buttons[button] = (flag & 1) ? down_state : ButtonState::up;
   }
   mobile_controller::GamePointer game_pointer;
   android_controller::LatestFrameWorker<VideoPicture> renderer{
@@ -218,7 +232,7 @@ struct Session {
 
 void Signal(MiniRtcSignalStatus status, const char*, size_t, void* user) {
   auto* ctx = static_cast<CallbackContext*>(user);
-  if (!ctx->controller && status == MiniRtcSignalStatus::MiniRtcSignalConnected &&
+  if (!ctx->controller && status == MiniRtcSignalConnected &&
       !ctx->owner->stopping && ctx->owner->identity) {
     // Report after every identity login, including reconnects. The server
     // ignores client_info sent through the temporary C- controller peer.
@@ -422,10 +436,10 @@ MiniRtcParams Parameters(Session* s, bool controller) {
   p.native_video_output = controller;
   p.turn_mode = MiniRtcTurnAutoUdpTcp;
   p.enable_srtp = true;
-  p.video_content_type = MiniRtcVideoContentType::ScreenContent;
+  p.video_content_type = MiniRtcVideoContentTypeScreenContent;
   p.video_quality = MiniRtcVideoQualityMedium;
   p.video_frame_rate = 30;
-  p.video_degradation_preference = MiniRtcVideoDegradationPreference::Balanced;
+  p.video_degradation_preference = MiniRtcVideoDegradationPreferenceBalanced;
   p.on_signal_status = Signal; p.on_connection_status = Connection;
   p.on_signal_message = SignalMessage;
   p.on_net_status_report = Network; p.on_receive_data_buffer = Data;
@@ -632,9 +646,10 @@ extern "C" JNIEXPORT void JNICALL JNI_METHOD(nPointer)(
   s->Send(kMouseStream, action.to_json());
 }
 extern "C" JNIEXPORT jstring JNICALL JNI_METHOD(gameLayout)(JNIEnv* env, jclass, jbyteArray request) {
-  if (!request || env->GetArrayLength(request) > 1024 * 1024) return nullptr;
+  if (!request) return nullptr;
   std::string bytes(env->GetArrayLength(request), '\0');
   env->GetByteArrayRegion(request, 0, bytes.size(), reinterpret_cast<jbyte*>(bytes.data()));
+  if (env->ExceptionCheck()) return nullptr;
   return env->NewStringUTF(mobile_controller::UpdateGameLayout(bytes).c_str());
 }
 extern "C" JNIEXPORT void JNICALL JNI_METHOD(nGameInput)(
@@ -651,7 +666,7 @@ extern "C" JNIEXPORT void JNICALL JNI_METHOD(nPointerRelative)(
   if (message.empty()) return;
   s->NotePointerInput();
   s->TrackMouseButton(flag, Session::ButtonState::relative_down);
-  s->Send(kMouseStream, message);
+  if (!s->GameHoldsMouseButton(flag)) s->Send(kMouseStream, message);
 }
 extern "C" JNIEXPORT void JNICALL JNI_METHOD(nKey)(JNIEnv*, jclass, jlong handle, jint key, jboolean down) {
   auto* s = From(handle); if (!s) return;

@@ -426,6 +426,10 @@ inline constexpr TranslationRow kTranslationRows[] = {
   {"特别赞助", {"特别赞助", "Special sponsors", "Особые спонсоры", "特別贊助", "特別協賛", "특별 후원", "Besondere Sponsoren", "Sponsors spéciaux", "Patrocinadores especiales", "Patrocinadores especiais", "Özel sponsorlar", "נותני חסות מיוחדים"}},
   {"赞助支持", {"赞助支持", "Sponsorship", "Поддержка проекта", "贊助支援", "開発を支援", "후원", "Sponsoring", "Parrainage", "Patrocinio", "Patrocínio", "Sponsorluk desteği", "תמיכה בפרויקט"}},
   {"跟随系统", {"跟随系统", "Follow system", "Как в системе", "跟隨系統", "システム設定に従う", "시스템 설정 따르기", "Systemsprache", "Langue du système", "Idioma del sistema", "Idioma do sistema", "Sistem dilini kullan", "לפי המערכת"}},
+  {"主题模式", {"主题模式", "Theme", "Тема оформления", "主題模式", "外観テーマ", "테마", "Design", "Thème", "Tema", "Tema", "Tema", "ערכת נושא"}},
+  {"跟随系统主题", {"跟随系统", "Follow system", "Как в системе", "跟隨系統", "システム設定", "시스템 설정", "Systemstandard", "Système", "Según el sistema", "Do sistema", "Sistem varsayılanı", "לפי המערכת"}},
+  {"亮色", {"亮色", "Light", "Светлая", "亮色", "ライト", "라이트", "Hell", "Clair", "Claro", "Claro", "Açık", "בהיר"}},
+  {"暗色", {"暗色", "Dark", "Тёмная", "暗色", "ダーク", "다크", "Dunkel", "Sombre", "Oscuro", "Escuro", "Koyu", "כהה"}},
   {"跟随设备设置", {"跟随设备设置", "Follow device settings", "Настройки устройства", "跟隨裝置設定", "デバイスの設定に従ってください", "기기 설정을 따르세요.", "Befolgen Sie die Geräteeinstellungen", "Suivre les paramètres de l'appareil", "Siga la configuración del dispositivo", "Siga as configurações do dispositivo", "Cihaz ayarlarını kullan", "לפי הגדרות המכשיר"}},
   {"跨页 ", {"跨页 ", "Other pages ", "Вне страницы ", "跨頁 ", "その他のページ ", "기타 페이지 ", "Andere Seiten ", "Autres pages ", "Otras páginas ", "Outras páginas ", "Diğer sayfalar: ", "בדפים אחרים "}},
   {"软件许可", {"软件许可", "Software license", "Лицензия программы", "軟體許可", "ソフトウェアライセンス", "소프트웨어 라이센스", "Softwarelizenz", "Licence du logiciel", "Licencia de software", "Licença de software", "Yazılım lisansı", "רישיון התוכנה"}},
@@ -468,6 +472,7 @@ inline constexpr TranslationRow kTranslationRows[] = {
   {"通知", {"通知", "Notification", "Уведомление", "通知", "お知らせ", "알림", "Benachrichtigung", "Notification", "Notificación", "Notificação", "Bildirim", "התראה"}},
   {"通过 IP 连接过的设备会显示在这里。", {"通过 IP 连接过的设备会显示在这里。", "Devices you connect to by IP will appear here.", "Здесь появятся устройства, подключённые по IP.", "透過 IP 連線過的裝置會顯示在這裡。", "IP で接続するデバイスがここに表示されます。", "IP로 연결한 장치가 여기에 표시됩니다.", "Geräte, mit denen Sie über IP eine Verbindung herstellen, werden hier angezeigt.", "Les appareils auxquels vous vous connectez par IP apparaîtront ici.", "Los dispositivos a los que te conectas por IP aparecerán aquí.", "Os dispositivos aos quais você se conecta por IP aparecerão aqui.", "IP adresiyle bağlandığınız cihazlar burada görünür.", "מכשירים שהתחברתם אליהם דרך IP יופיעו כאן."}},
   {"通过设备 ID 添加", {"通过设备 ID 添加", "Add by device ID", "Добавить по ID устройства", "透過裝置 ID 新增", "デバイスIDによる追加", "기기 ID로 추가", "Nach Geräte-ID hinzufügen", "Ajouter par ID d'appareil", "Agregar por ID de dispositivo", "Adicionar por ID do dispositivo", "Cihaz kimliğiyle ekle", "הוספה לפי מזהה מכשיר"}},
+  {"无法加载或保存设备身份。请检查以下目录及其读写权限，然后重新打开 CrossDesk。", {"无法加载或保存设备身份。请检查以下目录及其读写权限，然后重新打开 CrossDesk。", "Could not load or save the device identity. Check the folder below and its read and write permissions, then reopen CrossDesk.", "Не удалось загрузить или сохранить данные устройства. Проверьте указанную ниже папку и права на чтение и запись, затем снова откройте CrossDesk.", "無法載入或儲存裝置身分。請檢查以下資料夾及其讀寫權限，然後重新開啟 CrossDesk。", "デバイスの識別情報を読み込むか保存することができませんでした。以下のフォルダと読み書きの権限を確認し、CrossDesk を開き直してください。", "기기 식별 정보를 불러오거나 저장할 수 없습니다. 아래 폴더와 읽기 및 쓰기 권한을 확인한 후 CrossDesk를 다시 여세요.", "Die Geräteidentität konnte nicht geladen oder gespeichert werden. Prüfen Sie den folgenden Ordner und seine Lese- und Schreibrechte und öffnen Sie CrossDesk erneut.", "Impossible de charger ou d’enregistrer l’identité de l’appareil. Vérifiez le dossier ci-dessous et les droits de lecture et d’écriture, puis rouvrez CrossDesk.", "No se pudo cargar o guardar la identidad del dispositivo. Comprueba la siguiente carpeta y sus permisos de lectura y escritura, y vuelve a abrir CrossDesk.", "Não foi possível carregar ou salvar a identidade do dispositivo. Verifique a pasta abaixo e as permissões de leitura e gravação e abra o CrossDesk novamente.", "Cihaz kimliği yüklenemedi veya kaydedilemedi. Aşağıdaki klasörü ve okuma ve yazma izinlerini kontrol edip CrossDesk’i yeniden açın.", "לא ניתן לטעון או לשמור את זהות המכשיר. יש לבדוק את התיקייה הבאה ואת הרשאות הקריאה והכתיבה שלה, ואז לפתוח מחדש את CrossDesk."}},
   {"配置保存失败，请检查配置目录是否可写后重试。", {"配置保存失败，请检查配置目录是否可写后重试。", "Could not save settings. Check that the configuration directory is writable and retry.", "Не удалось сохранить настройки. Проверьте доступ на запись в каталог конфигурации и повторите попытку.", "配置儲存失敗，請檢查配置目錄是否可寫後重試。", "設定を保存できませんでした。構成ディレクトリが書き込み可能であることを確認して、再試行してください。", "설정을 저장할 수 없습니다. 구성 디렉터리가 쓰기 가능한지 확인하고 다시 시도하세요.", "Einstellungen konnten nicht gespeichert werden. Überprüfen Sie, ob das Konfigurationsverzeichnis beschreibbar ist, und versuchen Sie es erneut.", "Impossible d'enregistrer les paramètres. Vérifiez que le répertoire de configuration est accessible en écriture et réessayez.", "No se pudo guardar la configuración. Compruebe que se pueda escribir en el directorio de configuración y vuelva a intentarlo.", "Não foi possível salvar as configurações. Verifique se o diretório de configuração é gravável e tente novamente.", "Ayarlar kaydedilemedi. Yapılandırma klasörüne yazılabildiğini kontrol edip tekrar deneyin.", "שמירת ההגדרות נכשלה. בדקו שיש הרשאת כתיבה לתיקיית ההגדרות ונסו שוב."}},
   {"采集方式", {"采集方式", "Capture Method", "Способ захвата", "採集方式", "捕獲方法", "캡처 방법", "Erfassungsmethode", "Méthode de capture", "Método de captura", "Método de Captura", "Ekran yakalama yöntemi", "שיטת לכידה"}},
   {"释放操控", {"释放操控", "Release", "Отпустить", "釋放操控", "リリース", "출시", "Veröffentlichung", "Libération", "Lanzamiento", "Liberação", "Denetimi bırak", "שחרור השליטה"}},
@@ -799,6 +804,18 @@ inline constexpr TranslationRow kTranslationRows[] = {
   {"到期或次数用完后失效，可随时撤销。", {"到期或次数用完后失效，可随时撤销。", "Valid until expiry or the last use. You can revoke it at any time.", "Действует до истечения срока или исчерпания лимита. Можно отозвать в любой момент.", "到期或次數用完後失效，可隨時撤銷。", "期限が切れるか回数を使い切ると無効になります。いつでも取り消せます。", "기간이 만료되거나 횟수를 모두 사용하면 만료되며 언제든 취소할 수 있습니다.", "Gültig bis zum Ablauf oder bis zur letzten Nutzung. Jederzeit widerrufbar.", "Valable jusqu’à expiration ou épuisement des utilisations. Révocable à tout moment.", "Válida hasta que caduque o se agoten los usos. Puedes revocarla en cualquier momento.", "Válida até expirar ou atingir o limite de usos. Pode ser revogada a qualquer momento.", "Süre dolana veya kullanım hakkı bitene kadar geçerlidir. İstediğiniz zaman iptal edebilirsiniz.", "הסיסמה תקפה עד לפקיעת התוקף או לסיום מכסת השימושים. ניתן לבטל אותה בכל עת."}},
   {"控制端", {"控制端", "Controller", "Управляющее устройство", "控制端", "操作端末", "제어 기기", "Controller", "Appareil de contrôle", "Controlador", "Controlador", "Denetleyici", "מכשיר שולט"}},
   {"被控端", {"被控端", "Host", "Удалённое устройство", "被控端", "接続先端末", "원격 기기", "Host", "Hôte", "Anfitrión", "Host", "Uzak cihaz", "מכשיר נשלט"}},
+  {"信令服务器", {"信令服务器", "Signaling server", "Сервер сигнализации", "信令伺服器", "シグナリングサーバー", "시그널링 서버", "Signalisierungsserver", "Serveur de signalisation", "Servidor de señalización", "Servidor de sinalização", "Sinyal sunucusu", "שרת איתות"}},
+  {"公共服务器", {"公共服务器", "Public server", "Публичный сервер", "公共伺服器", "公開サーバー", "공용 서버", "Öffentlicher Server", "Serveur public", "Servidor público", "Servidor público", "Genel sunucu", "שרת ציבורי"}},
+  {"管理", {"管理", "Manage", "Управление", "管理", "管理", "관리", "Verwalten", "Gérer", "Gestionar", "Gerenciar", "Yönet", "ניהול"}},
+  {"移除", {"移除", "Remove", "Убрать", "移除", "取り除く", "제거", "Entfernen", "Retirer", "Quitar", "Remover", "Kaldır", "הסרה"}},
+  {"名称（可选）", {"名称（可选）", "Name (optional)", "Название (необязательно)", "名稱（選填）", "名前（任意）", "이름(선택)", "Name (optional)", "Nom (facultatif)", "Nombre (opcional)", "Nome (opcional)", "Ad (isteğe bağlı)", "שם (אופציונלי)"}},
+  {"仅移除列表项，保留设备身份和历史记录。", {"仅移除列表项，保留设备身份和历史记录。", "Remove from the list only? Device ID and history will be kept.", "Убрать из списка? ID и история сохранятся.", "僅從清單移除，保留裝置身分和歷史記錄。", "リストから削除しますか？端末 ID と履歴は保持されます。", "목록에서만 삭제할까요? 기기 ID와 기록은 유지됩니다.", "Nur aus der Liste entfernen? Geräte-ID und Verlauf bleiben erhalten.", "Retirer de la liste ? L’identifiant et l’historique seront conservés.", "¿Quitar de la lista? Se conservarán el ID y el historial.", "Remover da lista? O ID e o histórico serão mantidos.", "Yalnızca listeden kaldırılsın mı? Cihaz kimliği ve geçmiş korunur.", "להסיר מהרשימה בלבד? מזהה המכשיר וההיסטוריה יישמרו."}},
+  {"正在切换服务器…", {"正在切换服务器…", "Switching servers…", "Смена сервера…", "正在切換伺服器…", "サーバーを切り替え中…", "서버 전환 중…", "Serverwechsel…", "Changement de serveur…", "Cambiando de servidor…", "Trocando de servidor…", "Sunucu değiştiriliyor…", "מתבצע מעבר שרת…"}},
+  {"请确认此服务器是否签发了旧 ID。仅在确认后使用旧 ID 登录。", {"请确认此服务器是否签发了旧 ID。仅在确认后使用旧 ID 登录。", "Only use the previous ID if this server issued it.", "Используйте прежний ID, только если его выдал этот сервер.", "請確認此伺服器是否核發了舊 ID。確認後才使用舊 ID 登入。", "このサーバーが発行した場合のみ以前の ID を使用してください。", "이 서버에서 발급한 경우에만 이전 ID를 사용하세요.", "Bisherige ID nur verwenden, wenn dieser Server sie vergeben hat.", "Utilisez l’ancien ID uniquement si ce serveur l’a attribué.", "Usa el ID anterior solo si lo emitió este servidor.", "Use o ID anterior apenas se este servidor o emitiu.", "Önceki kimliği yalnızca bu sunucu verdiyse kullanın.", "יש להשתמש במזהה הקודם רק אם הונפק בשרת זה."}},
+  {"使用旧 ID 登录", {"使用旧 ID 登录", "Use previous ID", "Войти с прежним ID", "使用舊 ID 登入", "以前の ID でログイン", "이전 ID로 로그인", "Bisherige ID verwenden", "Utiliser l’ancien ID", "Usar ID anterior", "Usar ID anterior", "Önceki kimliği kullan", "שימוש במזהה הקודם"}},
+  {"连接失败", {"连接失败", "Connection failed", "Соединение не удалось", "連線失敗", "接続に失敗しました", "연결 실패", "Verbindung fehlgeschlagen", "Échec de la connexion", "Error de conexión", "Falha na conexão", "Bağlantı kurulamadı", "החיבור נכשל"}},
+  {"服务器证书无效或已过期", {"服务器证书无效或已过期", "Invalid or expired server certificate", "Сертификат сервера недействителен или просрочен", "伺服器憑證無效或已過期", "サーバー証明書が無効か期限切れです", "서버 인증서가 유효하지 않거나 만료되었습니다", "Serverzertifikat ungültig oder abgelaufen", "Certificat du serveur invalide ou expiré", "Certificado del servidor no válido o caducado", "Certificado do servidor inválido ou expirado", "Sunucu sertifikası geçersiz veya süresi dolmuş", "אישור השרת אינו תקף או שפג תוקפו"}},
+  {"请先在原服务器完成密码修改。", {"请先在原服务器完成密码修改。", "Finish the password change on the original server first.", "Сначала завершите смену пароля на исходном сервере.", "請先在原伺服器完成密碼變更。", "元のサーバーでパスワード変更を完了してください。", "기존 서버에서 비밀번호 변경을 먼저 완료하세요.", "Zuerst die Passwortänderung auf dem ursprünglichen Server abschließen.", "Terminez d’abord le changement de mot de passe sur le serveur d’origine.", "Completa el cambio de contraseña en el servidor original primero.", "Conclua a alteração da senha no servidor original primeiro.", "Önce asıl sunucuda parola değişikliğini tamamlayın.", "תחילה יש לסיים את שינוי הסיסמה בשרת המקורי."}},
 };
 
 struct NamedTranslation { const char* name; const char* literal; };
@@ -1189,6 +1206,20 @@ inline constexpr NamedTranslation kNamedTranslations[] = {
   {"stream_requesting_lock", "正在请求锁屏…"},
   {"stream_lock_unconfirmed", "未能确认锁屏，连接已保留。"},
   {"tray_service_stop_error", "无法确认 CrossDesk 服务已停止，远程访问可能仍然可用。"},
+  {"signal_server_label", "信令服务器"},
+  {"server_public", "公共服务器"},
+  {"server_manage", "管理"},
+  {"server_add", "添加"},
+  {"server_remove", "移除"},
+  {"server_name", "名称（可选）"},
+  {"server_keep", "仅移除列表项，保留设备身份和历史记录。"},
+  {"server_busy", "有远程会话或密码修改正在进行，暂时不能更改连接设置。"},
+  {"server_connecting", "正在切换服务器…"},
+  {"server_legacy", "请确认此服务器是否签发了旧 ID。仅在确认后使用旧 ID 登录。"},
+  {"server_reuse", "使用旧 ID 登录"},
+  {"server_switch_failed", "连接失败"},
+  {"server_tls", "服务器证书无效或已过期"},
+  {"server_recovery", "请先在原服务器完成密码修改。"},
 };
 inline constexpr const char* kSlintLiterals[] = {
   "此端口已被占用，",
@@ -1872,7 +1903,21 @@ inline constexpr const char* kSlintLiterals[] = {
   X(stream_other_controllers) \
   X(stream_requesting_lock) \
   X(stream_lock_unconfirmed) \
-  X(tray_service_stop_error)
+  X(tray_service_stop_error) \
+  X(signal_server_label) \
+  X(server_public) \
+  X(server_manage) \
+  X(server_add) \
+  X(server_remove) \
+  X(server_name) \
+  X(server_keep) \
+  X(server_busy) \
+  X(server_connecting) \
+  X(server_legacy) \
+  X(server_reuse) \
+  X(server_switch_failed) \
+  X(server_tls) \
+  X(server_recovery)
 
 }  // namespace localization
 }  // namespace crossdesk

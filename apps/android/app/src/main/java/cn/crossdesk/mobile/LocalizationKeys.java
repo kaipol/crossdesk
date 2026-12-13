@@ -7,6 +7,10 @@ import java.util.Map;
 final class LocalizationKeys {
     static final Map<String, Integer> IDS = new HashMap<>();
     static {
+        IDS.put("主题模式", R.string.text_44fb814b166ed6ae);
+        IDS.put("跟随系统主题", R.string.text_484092c739e4a3f9);
+        IDS.put("亮色", R.string.text_300cb577254eaa90);
+        IDS.put("暗色", R.string.text_29edc1452effafa6);
         IDS.put("切换应用时进入画中画", R.string.text_001b6984b9c4a055);
         IDS.put("实体按键替代", R.string.text_6d6d42a095b85441);
         IDS.put("右 Ctrl → 远端 Win", R.string.text_176b1211c8266faa);
@@ -433,11 +437,14 @@ final class LocalizationKeys {
         IDS.put("请检查同一局域网、本地名称解析和本地网络权限", R.string.text_8d6b894fd86867bb);
         IDS.put("游戏模式", R.string.text_fda0e5d87bac4091);
         IDS.put("退出游戏模式", R.string.text_75c4de70c1d973bd);
+        IDS.put("按 Ctrl+Alt+Enter 或轻点悬浮球释放鼠标", R.string.text_c82836c9ca9b3b38);
+        IDS.put("无法捕获游戏鼠标", R.string.text_8e12e4cc7831176f);
         IDS.put("编辑游戏按键", R.string.text_c8f69c743398c634);
         IDS.put("游戏按键", R.string.text_66dadd5c95cfa114);
         IDS.put("布局方案", R.string.text_a1d97a75d8ac35a1);
         IDS.put("复制布局", R.string.text_4891f08cd3ff1895);
         IDS.put("添加按键", R.string.text_48952d45d053879f);
+        IDS.put("上下切换编辑栏", R.string.text_d536afe77907ed12);
         IDS.put("重命名", R.string.text_0d0cbac2eee54113);
         IDS.put("名称无效或已存在", R.string.text_1eab42ae106362d7);
         IDS.put("轻点选中，双指缩放，再点编辑", R.string.text_ad676972388dd903);

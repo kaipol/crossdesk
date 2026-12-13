@@ -169,7 +169,9 @@ Desktop clients sync copied text and files in both directions by default. **Sett
 
 Windows, macOS, and Linux desktop clients support bidirectional file copy and paste when both ends use a version with on-demand pasting. Copy files in the system file manager and return to the current remote session to synchronize the file list only. The transfer starts when you paste on the other computer, using the context menu or `Ctrl+V` on Windows/Linux and `⌘V` in macOS Finder. A compact receiving progress card appears on the destination computer, and the original paste continues automatically after downloading; no second paste is needed. You can also copy remotely and paste locally without opening the transfer window.
 
-Copy up to 128 regular files at a time; use the dual-pane transfer window for folders. Clipboard transfers copy files without deleting their sources. Cancel the whole batch from the receiving card. The card closes automatically after completion or cancellation; no sending progress window appears on the source. Keep both CrossDesk apps and the connection running until pasting finishes. Downloaded files are cached for repeated pastes and cleaned up when the clipboard is replaced, the session disconnects, or CrossDesk exits. A newer clipboard copy invalidates the old file list. Background sessions and DeskHub previews do not receive locally copied files.
+Update both computers to copy files and folders together. Pasting preserves subfolders and empty folders. Select up to 128 items at once. The expanded list can contain up to 1,024 entries across 32 levels, with up to 60,000 bytes of metadata. File contents do not count toward that limit. Use the dual-pane file browser for larger selections or older peers. Exclude symbolic links and Windows reparse points, including junctions. When pasting on Windows, each relative path in the list must be shorter than 260 UTF-16 code units.
+
+Clipboard transfers copy files without deleting their sources. Cancel the whole batch from the receiving card. The card closes automatically after completion or cancellation; no sending progress window appears on the source. Keep both CrossDesk apps and the connection running until pasting finishes. Downloaded files are cached for repeated pastes and cleaned up when the clipboard is replaced, the session disconnects, or CrossDesk exits. A newer clipboard copy invalidates the old file list. Background sessions and DeskHub previews do not receive locally copied files.
 
 Linux receivers support both FUSE 2 and FUSE 3, using the installed runtime and mount helper for on-demand file reads. CrossDesk first tries FUSE 3 (`libfuse3.so.3` or `libfuse3.so.4`), then FUSE 2 (`libfuse.so.2`) if unavailable. The current user still needs access to `/dev/fuse` and permission to mount FUSE filesystems.
 
@@ -234,7 +236,7 @@ When sharing stops or the controller disconnects, CrossDesk removes the devices 
 
 Place a local folder window beside the main CrossDesk session window. Select one or more files or folders on either side and drag one of the selected items to the other side. Drop **on a folder icon** to copy into that folder, or **on empty space in an open folder** to copy into the current directory. The originals stay in place. Name conflicts create separate copies. To copy from the remote computer, start the drag inside the remote picture and release outside the session window. Press Esc to cancel.
 
-Update both computers for bidirectional dragging. CrossDesk recognizes Windows File Explorer and the desktop, macOS Finder and the desktop, and single-tab GNOME Files windows on X11 with accessibility enabled. A Linux control window can run on X11 or XWayland. Local destinations for files dragged out of it must also be visible to X11. On macOS, grant CrossDesk Accessibility permission. Reading a Finder window’s current directory may also require Automation permission. On native Wayland or with another file manager, choose the destination in the session toolbar’s dual-pane file browser.
+Update both computers for bidirectional dragging. If CrossDesk is running as administrator on Windows, review the remote device and file list before confirming a drop from File Explorer. CrossDesk recognizes Windows File Explorer and the desktop, macOS Finder and the desktop, and single-tab GNOME Files windows on X11 with accessibility enabled. A Linux control window can run on X11 or XWayland. Local destinations for files dragged out of it must also be visible to X11. On macOS, grant CrossDesk Accessibility permission. Reading a Finder window’s current directory may also require Automation permission. On native Wayland or with another file manager, choose the destination in the session toolbar’s dual-pane file browser.
 
 Open the folder button in the session toolbar to view local and remote file lists side by side. Enter a path, go to the parent directory, filter by name, select files or folders, then click **Send to remote** / **Send to local**, or drag between panes. The destination directory must exist; conflicting names are saved under an alternate name. Remote directory browsing requires a compatible host.
 
@@ -279,7 +281,9 @@ Each cell shows the **recommended budget / maximum video target** in Mbps, round
 | 2560 × 1440 | 8.5 / 10 | 17 / 20 | 34 / 40 | 48.1 / 56.6 | 52.7 / 62 |
 | 3840 × 2160 | 12.5 / 16 | 25 / 32 | 50 / 64 | 70.7 / 90.5 | 77.5 / 99.1 |
 
-**Quality priority** preserves the resolution allowed by the viewport and quality setting and adjusts the frame rate down to a target of 5 FPS as the stream’s media budget falls. **Frame-rate priority** keeps the requested cadence and can try a resolution at 60% of its recommended motion budget. **Balanced** restores resolution at 30 FPS, or the configured rate if lower, then spends additional bandwidth on frame rate. Its ordinary spatial threshold is 48% of the recommendation at that cadence. Native high-quality HEVC uses its own text budget. Actual upgrades also depend on encoder queues, keyframe size and transport feedback. Browser sessions also apply negotiated decoder limits and a network frame-rate cap. The table gives the ceiling for each resolution and frame rate. DeskHub shares bandwidth across sessions, and audio, RTP and repair traffic consume part of the total.
+**Quality priority** preserves the resolution allowed by the viewport and quality setting and adjusts the frame rate down to a target of 5 FPS as the stream’s media budget falls. On native connections, small updates such as a ticking clock can cost much less than full-screen motion. When the network is stable, the sender uses recent encoded frame sizes to try a higher frame rate within the same budget, up to 30 FPS or the configured rate if lower.
+
+**Frame-rate priority** keeps the requested cadence and can try a resolution at 60% of its recommended motion budget. **Balanced** restores resolution at 30 FPS, or the configured rate if lower, then spends additional bandwidth on frame rate. Its ordinary spatial threshold is 48% of the recommendation at that cadence. Native high-quality HEVC uses its own text budget. Actual upgrades also depend on encoder queues, keyframe size and transport feedback. Browser sessions also apply negotiated decoder limits and a network frame-rate cap. The table gives the ceiling for each resolution and frame rate. DeskHub shares bandwidth across sessions, and audio, RTP and repair traffic consume part of the total.
 
 For comparison, LiveKit screen-share presets use 1.5 Mbps for 720p15, 2 Mbps for 720p30, and 5 Mbps for 1080p30. CrossDesk calculates a sustained-motion budget and a separate threshold for trying a higher resolution at each cadence. [LiveKit screen-share presets](https://github.com/livekit/client-sdk-js/blob/main/src/room/track/options.ts#L514-L524)
 
@@ -288,6 +292,8 @@ The 60 FPS recommendations for 720p through 4K use YouTube's H.264 ingest guidan
 <a id="settings"></a>
 
 ## Client settings and updates
+
+On desktop, open **Settings → General → Theme** to choose **Follow system** (default), **Light**, or **Dark**. Saving applies the theme to open CrossDesk windows and keeps the preference for the next launch.
 
 Open **☰ → Settings** in the top-right corner, choose **General / DeskHub**, and click **Save** to apply changes. Switching tabs preserves pending changes; **Cancel** discards them. General settings are grouped into interface, video, networking, and further sections available by scrolling. Configure codecs and connections before connecting; some settings are disabled during an active session. Adjust ordinary session quality, frame rate, and video preference from its toolbar.
 
@@ -312,7 +318,7 @@ Open **☰ → Settings** in the top-right corner, choose **General / DeskHub**,
 | Allow privacy screen unlock while controlled | Lets someone at the computer exit the privacy screen with the local keyboard shortcut. Applies to every privacy screen mode. |
 | Lock screen on disconnect | Off by default. When enabled, CrossDesk requests a desktop lock after the last controller disconnects, on desktops that support locking. When disabled, desktop, Android, iOS, and HarmonyOS controllers can choose **Lock and disconnect** for this session when the host supports it and no other controller is connected. |
 | Network proxy | In Network settings, select the system proxy or enter a manual HTTP or SOCKS5 endpoint. Enter credentials separately if needed. Check tests the draft against the ID signaling service. Save applies it to incoming and outgoing ID sessions on this computer. Select No proxy to restore your previous connection policy. |
-| Self-Hosted Config | Click Edit to set the server address and signaling port, then enable the switch on the right |
+| Signaling server | Choose Manage to add servers. Select one and save, or switch from the status bar. |
 | Auto Start | Installed Windows Release builds use the same ID and password before and after sign-in, with the GUI attaching to the background service after login. Unavailable in portable and Debug Windows builds. With Auto Start enabled, CrossDesk starts in the system tray at desktop login. Open the main window from the tray. |
 | Enable Daemon | On Windows / macOS / Linux desktops, saving immediately enables or disables restart after an abnormal exit. Normal exit or logoff does not relaunch the app; headless console mode does not use the built-in daemon |
 | File Save Path | Choose where received files are saved |
@@ -410,7 +416,8 @@ The native iOS, Android and HarmonyOS controllers offer these input modes in the
 | Reposition the mouse buttons | With **Pin the virtual mouse pointer** turned off, drag the top edge of the button panel to move it. The panel starts in the lower-right corner. |
 | Pinch to zoom inside a remote app | Turn on **Native touch**. The remote app receives the touch contacts and handles the gesture. Outside game mode, turn it off to return to mouse gestures. |
 | Select a point on a map in game mode | On a host that supports touch input, open **Game mode** and tap a waypoint outside the controls. You can tap while holding the stick and swipe open space to turn. Also turn on **Native touch** to drag or pinch the map. |
-| Play with a stick and action buttons | Open **Game mode**. The stick defaults to WASD. In the floating menu, tap **Edit game controls** to move, resize or rebind controls. Use **Layout profiles** to keep multiple layouts. Tap the checkmark to resume play. |
+| Play with a stick and action buttons | Open **Game mode**. The stick defaults to WASD. In the floating menu, tap **Edit game controls** to move, resize or rebind controls. Tap **+** to add action buttons. There is no fixed button limit per profile. You can drag controls to the top edge and tap the up and down arrows to move the toolbar between the top and bottom. Use **Layout profiles** to keep multiple layouts. Tap the checkmark to resume play. |
+| Turn continuously with an external mouse on Android | If the host supports relative mouse input, open **Game mode** and move the mouse over the remote picture. Press **Ctrl+Alt+Enter** to toggle capture. You can also use the Back gesture to release the mouse and click the picture to capture it again. |
 
 In either mouse mode, tap to left-click, tap twice to double-click, and slide one finger to move the pointer. To drag a file, hold one finger on it, move it, then lift to drop. Tap with two fingers or use the virtual right button to right-click. A two-finger tap targets the current pointer in relative mode and the midpoint between your fingers in absolute mode. Slide two fingers together to scroll horizontally or vertically, or pinch to zoom the local view. Drag three fingers to pan a zoomed view or reveal an area covered by the keyboard at 1×.
 
@@ -522,6 +529,8 @@ For ID access, use the returned `device_id` and `password`. For direct IP access
 
 Once enabled, the service starts with Windows without automatic sign-in or saved Windows login passwords. After sign-in, open CrossDesk from its system tray icon. If the icon is hidden, expand the arrow next to the clock. Choosing **Exit** in the tray disconnects remote sessions and stops the client, unattended host, and Windows service. Auto Start stays enabled. Opening CrossDesk again or restarting Windows starts the service again. Signing out, switching users, restarting the service, or losing the network can interrupt the connection.
 
+For device ID connections, the background host keeps a session established before sign-in, so you can sign in and continue controlling the desktop in that session. Once the desktop client is ready, new connections use the same ID and password. The desktop client sends and receives their media, clipboard and files directly. When Auto Start is off, opening the desktop client manually still uses the original device identity.
+
 Incoming connections appear in the current Windows user’s recent history. A connection established before sign-in is recorded with its original start time if it is still active when the desktop client starts.
 
 Before sign-in, video, input, monitor switching, and secure-desktop controls are available. Audio, files, clipboard, and privacy screen require the user to sign in and run the CrossDesk interface. Shared identity is in `%ProgramData%\CrossDeskUnattended`, accessible to administrators and SYSTEM. The unattended host writes logs to `CrossDesk\logs\unattended` under the SYSTEM account’s local AppData directory.
@@ -560,12 +569,8 @@ If **Remote Windows service unavailable** appears, check installation and servic
 
 ## Self-hosting
 
-Host your own signaling and TURN services, then enter their connection details under **☰ → Settings → General → Self-Hosted Config**. Enable the same server configuration on both the controller and host.
+Host your own signaling and TURN services, then enter their connection details under **☰ → Settings → General → Signaling server**. Enable the same server configuration on both the controller and host.
 
 - [Self-hosting guide](SELF_HOSTING_EN.md): current Compose deployment, client settings, certificate trust, and troubleshooting.
 - [CrossDesk Server](https://github.com/kunkundi/crossdesk-server): server source and release configuration.
 - [CrossDesk Web Client](https://github.com/kunkundi/crossdesk-web-client): browser source and deployment instructions.
-
-<p align="center">
-  <img src="images/desktop-self-hosted-en.png" width="720" alt="Self-hosted server settings" />
-</p>

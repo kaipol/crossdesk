@@ -5,6 +5,7 @@
 #include <app_version.h>
 #include <mobile_controller_protocol.h>
 #include <mobile_game_input.h>
+#include <mobile_game_layout.h>
 #include <mobile_id_proxy.h>
 #include <mobile_cursor_presentation.h>
 #include <mobile_device_trust.h>
@@ -287,8 +288,8 @@ class MobileSession {
     std::snprintf(p.signal_server_ip,sizeof(p.signal_server_ip),"%s",server_.c_str());
     std::snprintf(p.log_path,sizeof(p.log_path),"%s",logs_.c_str());
     p.signal_server_port = port_; p.enable_srtp = true; p.turn_mode = MiniRtcTurnAutoUdpTcp;
-    p.video_content_type = MiniRtcVideoContentType::ScreenContent; p.video_quality = MiniRtcVideoQualityMedium; p.video_frame_rate = 30;
-    p.video_degradation_preference = MiniRtcVideoDegradationPreference::MaintainResolution;
+    p.video_content_type = MiniRtcVideoContentTypeScreenContent; p.video_quality = MiniRtcVideoQualityMedium; p.video_frame_rate = 30;
+    p.video_degradation_preference = MiniRtcVideoDegradationPreferenceMaintainResolution;
     p.hardware_acceleration = true;
     p.native_video_output = controller;
     p.user_id = controller ? controller_login_.c_str() : login_.c_str();
@@ -602,7 +603,8 @@ class MobileSession {
     if(now-keyboard_sent_>=std::chrono::milliseconds(200)) {
       RemoteAction a{}; a.type=keyboard_state; a.ks = {}; a.ks.seq=++keyboard_sequence_;
       auto held = keys_;
-      for (int key : game_.HeldBindings()) if (key > 0) held.insert(key);
+      for (const auto& [slot, key] : game_.HeldBindings())
+        if (key > 0) held.insert(key);
       for(int key:held) { if(a.ks.pressed_count>=kMaxKeyboardStateKeys)break; a.ks.pressed_keys[a.ks.pressed_count++]={size_t(key),0,false}; }
       Send(a,kKeyboardStream); keyboard_sent_=now;
       const auto local=std::chrono::duration_cast<std::chrono::microseconds>(now.time_since_epoch()).count();
